@@ -4,7 +4,7 @@
     <RootNamespace>Cookbook</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Anthropic" Version="13.14.0" />
+    <PackageReference Include="Anthropic" Version="13.15.0" />
     <PackageReference Include="OpenAI" Version="2.15.0" />
     <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
   </ItemGroup>
