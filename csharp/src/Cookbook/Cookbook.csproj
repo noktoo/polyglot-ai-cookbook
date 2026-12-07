@@ -4,9 +4,9 @@
     <RootNamespace>Cookbook</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Anthropic" Version="13.15.0" />
+    <PackageReference Include="Anthropic" Version="13.17.0" />
     <PackageReference Include="OpenAI" Version="2.15.0" />
-    <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
+    <PackageReference Include="ModelContextProtocol" Version="2.4.1" />
   </ItemGroup>
   <ItemGroup>
     <!-- ASP.NET Core for the HTTP server (ships with the SDK); it also brings Microsoft.Extensions.Hosting for the MCP server -->
