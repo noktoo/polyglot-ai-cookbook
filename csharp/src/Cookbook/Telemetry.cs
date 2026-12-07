@@ -122,7 +122,7 @@ public static class Telemetry
 }
 
 public sealed record ModelPrice(double InputPerMtok, double OutputPerMtok, double? CacheReadPerMtok = null,
-    double? CacheWritePerMtok = null);
+    double? CacheWritePerMtok = null, double? BatchMultiplier = null);
 public sealed record Pricing(string AsOf, Dictionary<string, ModelPrice> Models);
 public sealed record UsageRow(int Calls, int Errors, long InputTokens, long OutputTokens, long CacheReadTokens,
     long CacheWriteTokens, double? CostUsd);
@@ -157,6 +157,8 @@ public sealed class UsageMeter
                   + read * (price.CacheReadPerMtok ?? price.InputPerMtok)
                   + write * (price.CacheWritePerMtok ?? price.InputPerMtok)
                   + (call.OutputTokens ?? 0) * price.OutputPerMtok;
+        // Batch APIs bill a fraction of the list price
+        if (call.SchemaName?.StartsWith("batch:", StringComparison.Ordinal) == true) usd *= price.BatchMultiplier ?? 1.0;
         return usd / 1_000_000;
     }
 

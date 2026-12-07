@@ -153,3 +153,10 @@ def test_openai_cached_tokens_are_read_from_usage_details() -> None:
     assert (call.input_tokens, call.cache_read_tokens, call.cache_write_tokens) == (10_000, 8_000, None)
     expected = (2_000 * 0.75 + 8_000 * 0.075 + 100 * 4.5) / 1_000_000
     assert abs(cost_usd(call, load_pricing()) - expected) < 1e-12
+
+
+def test_batch_calls_are_priced_with_the_batch_multiplier() -> None:
+    pricing = load_pricing()
+    normal = LlmCall("anthropic", "claude-sonnet-5-5", "chat", "route", 1_000, 100)
+    batch = LlmCall("anthropic", "claude-sonnet-5-5", "chat", "batch:route", 1_000, 100)
+    assert abs(cost_usd(batch, pricing) - cost_usd(normal, pricing) * 0.5) < 1e-12

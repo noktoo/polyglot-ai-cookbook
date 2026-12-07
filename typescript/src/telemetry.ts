@@ -145,7 +145,13 @@ export interface Pricing {
   as_of: string;
   models: Record<
     string,
-    { input_per_mtok: number; output_per_mtok: number; cache_read_per_mtok?: number; cache_write_per_mtok?: number }
+    {
+      input_per_mtok: number;
+      output_per_mtok: number;
+      cache_read_per_mtok?: number;
+      cache_write_per_mtok?: number;
+      batch_multiplier?: number;
+    }
   >;
 }
 
@@ -163,7 +169,9 @@ export function costUsd(call: LlmCall, pricing: Pricing): number | null {
     read * (price.cache_read_per_mtok ?? price.input_per_mtok) +
     write * (price.cache_write_per_mtok ?? price.input_per_mtok) +
     (call.output_tokens ?? 0) * price.output_per_mtok;
-  return usd / 1_000_000;
+  // Batch APIs bill a fraction of the list price
+  const multiplier = call.schema_name?.startsWith("batch:") ? (price.batch_multiplier ?? 1) : 1;
+  return (usd * multiplier) / 1_000_000;
 }
 
 interface Row {

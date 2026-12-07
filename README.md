@@ -179,6 +179,7 @@ For the official example collections per language (Anthropic, OpenAI, Spring AI,
 | Model IDs and provider APIs | A monthly live smoke test (`.github/workflows/live-smoke.yml`). Needs `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` as repo secrets and is skipped without them. |
 | Ollama API | A weekly run against a real local model (`.github/workflows/ollama-smoke.yml`, `qwen3:1.7b` on the CI runner, no secrets). |
 | New official sources | A quarterly review updates `docs/official-cookbooks.md`. |
+| Security | CodeQL on every PR, OpenSSF Scorecard weekly, reporting via [SECURITY.md](SECURITY.md). |
 
 ## Changes
 

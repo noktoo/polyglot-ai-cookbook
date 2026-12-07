@@ -199,3 +199,22 @@ describe("telemetry", () => {
     expect(costUsd(call("openai", "gpt-5.4-mini", null), pricing)).toBeNull();
   });
 });
+
+describe("batch pricing", () => {
+  it("prices batch calls with the batch multiplier", () => {
+    const pricing = loadPricing();
+    const call = (schema: string): LlmCall => ({
+      provider: "openai",
+      model: "gpt-5.4-mini",
+      operation: "chat",
+      schema_name: schema,
+      input_tokens: 1_000,
+      output_tokens: 100,
+      cache_read_tokens: null,
+      cache_write_tokens: null,
+      duration_ms: 0,
+      error: null,
+    });
+    expect(costUsd(call("batch:route"), pricing)).toBeCloseTo(costUsd(call("route"), pricing)! * 0.5, 12);
+  });
+});

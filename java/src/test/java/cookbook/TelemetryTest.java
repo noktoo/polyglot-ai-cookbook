@@ -131,4 +131,17 @@ class TelemetryTest {
                 Telemetry.costUsd(openai, pricing),
                 1e-12);
     }
+
+    @Test
+    void pricesBatchCallsWithTheBatchMultiplier() {
+        Telemetry.Pricing pricing = Telemetry.loadPricing();
+        Telemetry.LlmCall normal =
+                new Telemetry.LlmCall(
+                        "openai", "gpt-5.4-mini", "chat", "route", 1_000L, 100L, 0, null);
+        Telemetry.LlmCall batch =
+                new Telemetry.LlmCall(
+                        "openai", "gpt-5.4-mini", "chat", "batch:route", 1_000L, 100L, 0, null);
+        assertEquals(
+                Telemetry.costUsd(normal, pricing) * 0.5, Telemetry.costUsd(batch, pricing), 1e-12);
+    }
 }

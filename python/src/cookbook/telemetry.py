@@ -129,6 +129,8 @@ def cost_usd(call: LlmCall, pricing: dict[str, Any]) -> float | None:
         + write * price.get("cache_write_per_mtok", price["input_per_mtok"])
         + (call.output_tokens or 0) * price["output_per_mtok"]
     )
+    if (call.schema_name or "").startswith("batch:"):
+        usd *= price.get("batch_multiplier", 1.0)  # batch APIs bill a fraction of the list price
     return usd / 1_000_000
 
 
