@@ -60,6 +60,15 @@ public static class Server
     public static ILlmClient DemoClient(string id) =>
         new MockLlmClient((JsonObject)new Recipe(Registry.RecipePath(id)).Cases()[0].Mock.DeepClone());
 
+    /// <summary>GET / and GET /api: what this server is, so a browser opening the port sees more than "not found".</summary>
+    public static object ApiInfo() => new
+    {
+        service = "polyglot-ai-cookbook",
+        endpoints = new[] { "GET /api/recipes", "POST /api/recipes/{id}/run", "POST /api/recipes/{id}/stream" },
+        demo_mode = DemoMode,
+        docs = "https://github.com/noktoo/polyglot-ai-cookbook",
+    };
+
     public static List<RecipeInfo> ListRecipes() => Registry.Workflows.Keys.Select(id =>
     {
         var recipe = new Recipe(Registry.RecipePath(id));
@@ -120,6 +129,8 @@ public static class Server
         }
         if (options.PerMinute > 0) app.UseRateLimiter();
 
+        app.MapGet("/", () => Send(200, ApiInfo()));
+        app.MapGet("/api", () => Send(200, ApiInfo()));
         app.MapGet("/api/recipes", () => Send(200, ListRecipes()));
         var run = app.MapPost("/api/recipes/{id}/run", (HttpContext ctx, string id) => Guarded(ctx, async () =>
         {

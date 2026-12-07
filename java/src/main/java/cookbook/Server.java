@@ -143,6 +143,24 @@ public final class Server {
                 new Recipe(Registry.recipePath(id)).cases().get(0).mock().deepCopy());
     }
 
+    /**
+     * GET / and GET /api: what this server is, so a browser opening the port sees more than "not
+     * found".
+     */
+    public static Map<String, Object> apiInfo() {
+        Map<String, Object> info = new LinkedHashMap<>();
+        info.put("service", "polyglot-ai-cookbook");
+        info.put(
+                "endpoints",
+                List.of(
+                        "GET /api/recipes",
+                        "POST /api/recipes/{id}/run",
+                        "POST /api/recipes/{id}/stream"));
+        info.put("demo_mode", demoMode());
+        info.put("docs", "https://github.com/noktoo/polyglot-ai-cookbook");
+        return info;
+    }
+
     public static List<Map<String, Object>> listRecipes() {
         List<Map<String, Object>> out = new ArrayList<>();
         for (String id : Registry.WORKFLOWS.keySet()) {
@@ -217,6 +235,10 @@ public final class Server {
             String method = exchange.getRequestMethod();
             String path = exchange.getRequestURI().getPath();
             try {
+                if (method.equals("GET") && (path.equals("/") || path.equals("/api"))) {
+                    send(exchange, 200, apiInfo());
+                    return;
+                }
                 if (method.equals("GET") && path.equals("/api/recipes")) {
                     send(exchange, 200, listRecipes());
                     return;

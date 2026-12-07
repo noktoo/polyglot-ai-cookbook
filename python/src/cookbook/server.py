@@ -55,6 +55,16 @@ def default_factory(recipe_id: str) -> LlmClient:
     return demo_client(recipe_id) if demo_mode() else create_client()
 
 
+def api_info() -> dict[str, Any]:
+    """GET / and GET /api: what this server is, so a browser opening the port sees more than "not found"."""
+    return {
+        "service": "polyglot-ai-cookbook",
+        "endpoints": ["GET /api/recipes", "POST /api/recipes/{id}/run", "POST /api/recipes/{id}/stream"],
+        "demo_mode": demo_mode(),
+        "docs": "https://github.com/noktoo/polyglot-ai-cookbook",
+    }
+
+
 def list_recipes() -> list[dict[str, Any]]:
     out = []
     for recipe_id in WORKFLOWS:
@@ -165,6 +175,8 @@ def make_handler(llm_factory: LlmFactory = default_factory, guard: Guard | None 
         def do_GET(self) -> None:
             if self._denied():
                 return
+            if self.path.split("?")[0] in ("/", "/api"):
+                return self._send(200, api_info())
             if self.path.split("?")[0] == "/api/recipes":
                 self._send(200, list_recipes())
             else:

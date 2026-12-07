@@ -14,14 +14,16 @@ class StreamingTest {
     private val messages = listOf(Chat.Message.user(case.input().path("prompt").asText()))
 
     @Test
-    fun `collects the deltas of the shared fixture`() = runBlocking {
-        val deltas = MockLlmClient(case.mock()).streamTextFlow("system", messages).toList()
-        assertEquals(case.expect().path("answer").asText(), deltas.joinToString(""))
-        assertEquals(case.expect().path("chunks").asInt(), deltas.size)
-    }
+    fun `collects the deltas of the shared fixture`() =
+        runBlocking {
+            val deltas = MockLlmClient(case.mock()).streamTextFlow("system", messages).toList()
+            assertEquals(case.expect().path("answer").asText(), deltas.joinToString(""))
+            assertEquals(case.expect().path("chunks").asInt(), deltas.size)
+        }
 
     @Test
-    fun `stops early when the collector has enough`() = runBlocking {
-        assertEquals("Streaming sends ", MockLlmClient(case.mock()).streamTextFlow("system", messages).first())
-    }
+    fun `stops early when the collector has enough`() =
+        runBlocking {
+            assertEquals("Streaming sends ", MockLlmClient(case.mock()).streamTextFlow("system", messages).first())
+        }
 }

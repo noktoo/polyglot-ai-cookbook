@@ -70,6 +70,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 21, cache: maven }
+      - run: scripts/lint.sh
       - run: mvn -B -f ../java install -DskipTests
       - run: mvn -B verify
 

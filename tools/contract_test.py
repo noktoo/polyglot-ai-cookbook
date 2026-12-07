@@ -111,6 +111,15 @@ def main() -> int:
         print(("ok   " if not errors else "FAIL ") + f"run {rid}/{case['id']}")
         failures += [f"run {rid}: {e}" for e in errors]
 
+    for path in ("/", "/api"):
+        status, ctype, text = request(base, "GET", path)
+        info = json.loads(text) if status == 200 else {}
+        ok = status == 200 and "application/json" in ctype and info.get("service") == "polyglot-ai-cookbook"
+        ok = ok and "GET /api/recipes" in info.get("endpoints", []) and info.get("demo_mode") is True
+        print(("ok   " if ok else "FAIL ") + f"GET {path} -> service info")
+        if not ok:
+            failures.append(f"GET {path}: {status} {text[:120]}")
+
     checks = [
         ("POST", "/api/recipes/03-parallelization/run", b"{", 400, "invalid JSON"),
         ("POST", "/api/recipes/03-parallelization/run", b"[1]", 400, "body must be an object"),

@@ -88,6 +88,7 @@ These tests need no API key and run in CI. Live calls against a real provider ar
 Any backend can serve the UI if it implements:
 
 ```text
+GET  / and GET /api                       -> { "service": "polyglot-ai-cookbook", "endpoints": [...], "demo_mode": false, "docs": "..." }
 GET  /api/recipes                         -> [{ "id": "01-prompt-chaining", "title": "...", "input_example": {...}, "streams": false }]
 POST /api/recipes/{id}/run   body: input  -> 200 result | 400 { "error": "..." } | 502 { "error": "..." }
 POST /api/recipes/{id}/stream body: input -> 200 text/event-stream | 404 (recipe does not stream) | 400 | 502

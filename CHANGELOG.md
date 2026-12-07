@@ -9,6 +9,9 @@ Every PR adds a line under **Unreleased**. On release the section is renamed to 
 - Changelog: an Unreleased section that every PR updates
 - README: Kotlin column in the recipe tables (native ports and recipes run through the Java implementation)
 - Dependencies: Anthropic .NET SDK 13.15.0, OpenTelemetry API (Java) 1.68.0, Kotlin 2.4.21, kotlinx-coroutines 1.11.0
+- Open in GitHub Codespaces: devcontainer that starts the demo stack and opens the UI
+- All servers answer `GET /` and `GET /api` with a short service description instead of 404
+- Kotlin: ktlint in CI (`kotlin/scripts/lint.sh`)
 
 ## 0.2.0 (2026-12-01)
 
