@@ -59,4 +59,13 @@ public class TelemetryTests
         var openai = new LlmCall("openai", "gpt-5.4-mini", "chat", null, 10_000, 100, 0, null, 8_000);
         Assert.Equal((2_000 * 0.75 + 8_000 * 0.075 + 100 * 4.5) / 1_000_000, UsageMeter.CostUsd(openai, pricing)!.Value, 12);
     }
+
+    [Fact]
+    public void PricesBatchCallsWithTheBatchMultiplier()
+    {
+        var pricing = UsageMeter.LoadPricing();
+        var normal = new LlmCall("anthropic", "claude-sonnet-5-5", "chat", "route", 1_000, 100, 0, null);
+        var batch = normal with { SchemaName = "batch:route" };
+        Assert.Equal(UsageMeter.CostUsd(normal, pricing)!.Value * 0.5, UsageMeter.CostUsd(batch, pricing)!.Value, 12);
+    }
 }

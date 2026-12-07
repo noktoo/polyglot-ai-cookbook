@@ -12,6 +12,8 @@ Every PR adds a line under **Unreleased**. On release the section is renamed to 
 - Open in GitHub Codespaces: devcontainer that starts the demo stack and opens the UI
 - All servers answer `GET /` and `GET /api` with a short service description instead of 404
 - Kotlin: ktlint in CI (`kotlin/scripts/lint.sh`)
+- Cost: batch calls are priced with `batch_multiplier` from `pricing.json` (0.5 for Anthropic and OpenAI)
+- Security: CodeQL for all languages and GitHub Actions, OpenSSF Scorecard, `SECURITY.md`
 
 ## 0.2.0 (2026-12-01)
 

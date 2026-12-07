@@ -156,7 +156,8 @@ public final class Telemetry {
             double inputPerMtok,
             double outputPerMtok,
             Double cacheReadPerMtok,
-            Double cacheWritePerMtok) {}
+            Double cacheWritePerMtok,
+            Double batchMultiplier) {}
 
     public record Pricing(String asOf, Map<String, ModelPrice> models) {}
 
@@ -186,7 +187,8 @@ public final class Telemetry {
                                                 e.getValue().path("output_per_mtok").asDouble(),
                                                 optionalDouble(e.getValue(), "cache_read_per_mtok"),
                                                 optionalDouble(
-                                                        e.getValue(), "cache_write_per_mtok"))));
+                                                        e.getValue(), "cache_write_per_mtok"),
+                                                optionalDouble(e.getValue(), "batch_multiplier"))));
         return new Pricing(node.path("as_of").asText(), models);
     }
 
@@ -216,6 +218,10 @@ public final class Telemetry {
                         + read * readPrice
                         + write * writePrice
                         + output * price.outputPerMtok();
+        // Batch APIs bill a fraction of the list price
+        if (call.schemaName() != null
+                && call.schemaName().startsWith("batch:")
+                && price.batchMultiplier() != null) usd *= price.batchMultiplier();
         return usd / 1_000_000;
     }
 
