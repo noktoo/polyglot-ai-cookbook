@@ -2,6 +2,10 @@
 
 LLM patterns as **language-neutral recipes**, each implemented in Python, TypeScript, C# and Java, plus Kotlin examples and an Angular UI. Based on [daveebbelaar/ai-cookbook](https://github.com/daveebbelaar/ai-cookbook) (MIT).
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/noktoo/polyglot-ai-cookbook?quickstart=1)
+
+Try it without API keys: the Codespace starts the UI in demo mode (recipes replay their test fixtures) and opens it on port 4200. Locally the same is `LLM_PROVIDER=mock docker compose up --build`.
+
 The idea: prompts, JSON schemas, thresholds and test cases live **once** in `recipes/`. Every language loads them at runtime and runs the same fixture tests. That keeps the ports identical in behaviour instead of slowly drifting apart.
 
 ## Layout
@@ -151,7 +155,7 @@ The original also has examples that demonstrate one library or one vendor produc
 2. Add the prompts, schemas, `config.json` and `fixtures/cases.json` (at least one happy path and one early exit).
 3. Implement it in Python first (reference), register it, and get the fixture tests green.
 4. Port it to the other languages until their fixture tests pass too.
-5. Keep the linters green; CI enforces them: Python `uv run ruff check && uv run ruff format --check && uv run mypy`, TypeScript and Angular `npm run lint` (oxlint + Prettier), C# `dotnet format whitespace --folder --verify-no-changes`, Java `scripts/format.sh --check` (google-java-format, AOSP style).
+5. Keep the linters green; CI enforces them: Python `uv run ruff check && uv run ruff format --check && uv run mypy`, TypeScript and Angular `npm run lint` (oxlint + Prettier), C# `dotnet format whitespace --folder --verify-no-changes`, Java `scripts/format.sh --check` (google-java-format, AOSP style), Kotlin `scripts/lint.sh` (ktlint).
 6. Add a line under **Unreleased** in [CHANGELOG.md](CHANGELOG.md).
 
 See [docs/porting-guide.md](docs/porting-guide.md) for the conventions (schema subset, naming, mock semantics, HTTP contract).

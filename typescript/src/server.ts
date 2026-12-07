@@ -20,6 +20,14 @@ export const demoMode = () => (process.env.LLM_PROVIDER ?? "").toLowerCase() ===
 /** Demo mode: the recipe's first fixture, replayed. */
 export const demoClient = (id: string): LlmClient => new MockClient(new Recipe(recipePath(id)).cases()[0]!.mock);
 
+/** GET / and GET /api: what this server is, so a browser opening the port sees more than "not found". */
+export const apiInfo = () => ({
+  service: "polyglot-ai-cookbook",
+  endpoints: ["GET /api/recipes", "POST /api/recipes/{id}/run", "POST /api/recipes/{id}/stream"],
+  demo_mode: demoMode(),
+  docs: "https://github.com/noktoo/polyglot-ai-cookbook",
+});
+
 export function listRecipes(): Json[] {
   return Object.keys(WORKFLOWS).map((id) => {
     const recipe = new Recipe(recipePath(id));
@@ -137,6 +145,7 @@ export function createApp(
         return res.end(JSON.stringify({ error: denied.error }));
       }
       const url = new URL(req.url ?? "/", "http://localhost");
+      if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/api")) return send(res, 200, apiInfo());
       if (req.method === "GET" && url.pathname === "/api/recipes") return send(res, 200, listRecipes());
 
       const match = /^\/api\/recipes\/([\w-]+)\/run$/.exec(url.pathname);

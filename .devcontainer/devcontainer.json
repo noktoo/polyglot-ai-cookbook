@@ -1,0 +1,15 @@
+{
+  // One click to a running demo: GitHub Codespaces starts the compose stack in demo mode (no API keys needed).
+  // For real providers put ANTHROPIC_API_KEY / OPENAI_API_KEY and LLM_PROVIDER into .env and run `docker compose up -d`.
+  "name": "polyglot-ai-cookbook",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "postStartCommand": "LLM_PROVIDER=${LLM_PROVIDER:-mock} docker compose up -d --build",
+  "forwardPorts": [4200, 3000],
+  "portsAttributes": {
+    "4200": { "label": "UI", "onAutoForward": "openBrowser" },
+    "3000": { "label": "API", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] }
+  }
+}

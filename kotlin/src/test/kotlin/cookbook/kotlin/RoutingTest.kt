@@ -22,18 +22,32 @@ class RoutingTest {
 }
 
 /** Fixture rule: every field in [expected] must match; extra fields in [actual] are fine. */
-fun assertSubset(expected: JsonNode, actual: JsonNode?, path: String) {
+fun assertSubset(
+    expected: JsonNode,
+    actual: JsonNode?,
+    path: String,
+) {
     when {
         expected.isObject -> {
             assertTrue(actual != null && actual.isObject, "$path: expected an object, got $actual")
             expected.properties().forEach { (key, value) -> assertSubset(value, actual!!.get(key), "$path.$key") }
         }
+
         expected.isArray -> {
             assertTrue(actual != null && actual.isArray && actual.size() == expected.size(), "$path: expected $expected, got $actual")
             expected.forEachIndexed { i, item -> assertSubset(item, actual!!.get(i), "$path[$i]") }
         }
-        expected.isNumber -> assertEquals(expected.doubleValue(), actual?.doubleValue(), "$path")
-        expected.isNull -> assertTrue(actual == null || actual.isNull, "$path: expected null, got $actual")
-        else -> assertEquals(expected, actual, "$path")
+
+        expected.isNumber -> {
+            assertEquals(expected.doubleValue(), actual?.doubleValue(), "$path")
+        }
+
+        expected.isNull -> {
+            assertTrue(actual == null || actual.isNull, "$path: expected null, got $actual")
+        }
+
+        else -> {
+            assertEquals(expected, actual, "$path")
+        }
     }
 }

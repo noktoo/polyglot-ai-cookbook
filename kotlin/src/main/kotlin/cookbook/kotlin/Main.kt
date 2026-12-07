@@ -13,19 +13,36 @@ import kotlinx.coroutines.runBlocking
 fun main(args: Array<String>) {
     val llm = LlmClient.create()
     when (args.firstOrNull()) {
-        "routing" -> println(Recipe.JSON.writerWithDefaultPrettyPrinter().writeValueAsString(
-            Routing.run(llm, args.getOrElse(1) { "Let's schedule a team meeting next Tuesday at 2pm with Alice and Bob" })))
-        "stream" -> runBlocking {
-            val system = Recipe("building-blocks/08-streaming").prompt("system")
-            llm.streamTextFlow(system, listOf(Chat.Message.user(args.getOrElse(1) { "What is streaming?" }))).collect { print(it) }
-            println()
+        "routing" -> {
+            println(
+                Recipe.JSON.writerWithDefaultPrettyPrinter().writeValueAsString(
+                    Routing.run(
+                        llm,
+                        args.getOrElse(1) {
+                            "Let's schedule a team meeting next Tuesday at 2pm with Alice and Bob"
+                        },
+                    ),
+                ),
+            )
         }
+
+        "stream" -> {
+            runBlocking {
+                val system = Recipe("building-blocks/08-streaming").prompt("system")
+                llm.streamTextFlow(system, listOf(Chat.Message.user(args.getOrElse(1) { "What is streaming?" }))).collect { print(it) }
+                println()
+            }
+        }
+
         "recipe" -> {
             val id = args.getOrNull(1) ?: error("usage: recipe <id>")
             val workflow = Registry.WORKFLOWS[id] ?: error("unknown recipe $id")
             val input = Recipe(Registry.recipePath(id)).cases().first().input()
             println(Recipe.JSON.writerWithDefaultPrettyPrinter().writeValueAsString(workflow.run(llm, input)))
         }
-        else -> System.err.println("usage: routing [text] | stream [prompt] | recipe <id>")
+
+        else -> {
+            System.err.println("usage: routing [text] | stream [prompt] | recipe <id>")
+        }
     }
 }
