@@ -11,8 +11,8 @@
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <anthropic.version>3.14.0</anthropic.version>
-    <openai.version>4.114.0</openai.version>
+    <anthropic.version>3.17.0</anthropic.version>
+    <openai.version>4.117.0</openai.version>
     <mcp.version>2.2.0</mcp.version>
   </properties>
 
@@ -63,7 +63,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
-        <version>3.7.0</version>
+        <version>3.8.0</version>
         <configuration>
           <mainClass>cookbook.Cli</mainClass>
         </configuration>
