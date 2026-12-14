@@ -11,9 +11,9 @@
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <anthropic.version>3.14.0</anthropic.version>
-    <openai.version>4.114.0</openai.version>
-    <mcp.version>2.2.0</mcp.version>
+    <anthropic.version>3.21.0</anthropic.version>
+    <openai.version>5.0.1</openai.version>
+    <mcp.version>2.2.1</mcp.version>
   </properties>
 
   <dependencies>
@@ -33,7 +33,7 @@
     <dependency>
       <groupId>io.opentelemetry</groupId>
       <artifactId>opentelemetry-api</artifactId>
-      <version>1.68.0</version>
+      <version>1.69.0</version>
     </dependency>
     <dependency>
       <groupId>io.modelcontextprotocol.sdk</groupId>
@@ -54,7 +54,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.7.0</version>
         <configuration>
           <!-- Put the full classpath on java.class.path, so tests can start the MCP server as a stdio subprocess -->
           <useManifestOnlyJar>false</useManifestOnlyJar>
@@ -63,7 +63,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
-        <version>3.7.0</version>
+        <version>3.8.0</version>
         <configuration>
           <mainClass>cookbook.Cli</mainClass>
         </configuration>
