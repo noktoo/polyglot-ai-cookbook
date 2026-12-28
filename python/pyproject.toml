@@ -4,10 +4,10 @@ version = "0.1.0"
 description = "Polyglot AI cookbook - Python reference implementation"
 requires-python = ">=3.11"
 dependencies = [
-    "anthropic>=2.14",
-    "openai>=3.60",
-    "mcp>=2.3",
-    "opentelemetry-api>=1.45.2",
+    "anthropic>=2.25.0",
+    "openai>=3.76.1",
+    "mcp>=2.4.1",
+    "opentelemetry-api>=1.46.2",
 ]
 
 [project.scripts]
@@ -15,7 +15,7 @@ cookbook = "cookbook.cli:main"
 cookbook-server = "cookbook.server:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.14", "mypy>=1.18"]
+dev = ["pytest>=8", "ruff>=0.17.8", "mypy>=2.5.0"]
 
 [build-system]
 requires = ["hatchling"]
